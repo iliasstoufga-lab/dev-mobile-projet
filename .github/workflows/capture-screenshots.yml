@@ -7,8 +7,9 @@ on:
 
 jobs:
   capture:
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
+    # Ubuntu 22.04 is used for a more stable KVM/Android emulator environment.
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -30,23 +31,25 @@ jobs:
       - name: Start Android emulator and capture app screens
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 30
-          target: google_apis
+          api-level: 29
+          target: default
           arch: x86_64
           profile: pixel_2
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          emulator-options: -no-window -noaudio -no-boot-anim -gpu swiftshader_indirect
           disable-animations: true
           script: |
-            set -e
+            set -euo pipefail
             mkdir -p screenshots
+            adb devices
             adb wait-for-device
+            adb shell 'until [ "$(getprop sys.boot_completed)" = "1" ]; do sleep 2; done'
             adb shell settings put global window_animation_scale 0
             adb shell settings put global transition_animation_scale 0
             adb shell settings put global animator_duration_scale 0
             adb install -r app/build/outputs/apk/debug/app-debug.apk
             adb shell am force-stop com.mizan.app
             adb shell monkey -p com.mizan.app 1
-            sleep 8
+            sleep 10
             adb exec-out screencap -p > screenshots/01-dashboard.png
             adb shell input tap 180 700
             sleep 3
@@ -56,12 +59,15 @@ jobs:
             adb shell input tap 180 850
             sleep 3
             adb exec-out screencap -p > screenshots/03-sales-dialog-empty-state.png
-            adb shell input keyevent 4
+            test -s screenshots/01-dashboard.png
+            test -s screenshots/02-add-product-dialog.png
+            test -s screenshots/03-sales-dialog-empty-state.png
 
       - name: Upload screenshots
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: mizan-android-screenshots
           path: screenshots/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 30
