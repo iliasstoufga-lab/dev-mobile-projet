@@ -1,97 +1,62 @@
 # MIZAN — Smart Business Assistant
 
-> Application Android de gestion commerciale et d'aide à la décision pour les petits commerces.
+> Application Android native en Java pour la gestion des produits, du stock et des ventes des petits commerces.
 
 **Projet académique :** Développement Mobile — Master 1, EMSI  
 **Auteurs :** Iliass Toufga et Hafidi Khaoula  
-**Statut :** Jalon 1 — cadrage et documentation initiale
+**État :** MVP local en cours — les fonctions listées comme disponibles sont implémentées dans le code ; le build doit encore être confirmé par CI.
 
-## Présentation
+## Fonctionnalités présentes
+- Application Android native en **Java**, interfaces XML et ViewBinding.
+- Architecture MVVM : Activity → ViewModel → Repository → DAO Room.
+- Tableau de bord : nombre de produits, valeur du stock et chiffre d'affaires enregistré.
+- Ajout et suppression de produits.
+- Enregistrement d'une vente à partir d'un produit existant.
+- Décrémentation atomique du stock lors d'une vente ; une vente est refusée si le stock est insuffisant.
+- Alerte visuelle lorsque le stock d'un produit est inférieur ou égal à 5 unités.
+- Persistance locale Room et migration de base version 1 vers version 2.
+- Interface française et affichage des deux auteurs.
 
-MIZAN vise à aider les petits commerçants à centraliser leurs produits, leurs stocks et leurs ventes dans une application Android simple, avec un tableau de bord et un fonctionnement hors-ligne. Le projet est conçu avec une architecture évolutive afin de pouvoir accueillir ultérieurement des fonctions d'analyse avancée.
+## Stack
+| Élément | Choix |
+|---|---|
+| Android | Java, XML, ViewBinding |
+| UI | AppCompat, Material Components, RecyclerView |
+| Architecture | MVVM |
+| Stockage local | Room |
+| Réseau | Volley déclaré, intégration API non encore branchée |
+| Backend cible | FastAPI + PostgreSQL, non implémenté à ce stade |
+| SDK | compile/target 35, min 24 |
+| Build | Android Gradle Plugin 8.7.3, Java 17 |
 
-## Fonctionnalités prévues — MVP
+Les versions ci-dessus sont celles déclarées dans les fichiers Gradle du dépôt. La compatibilité et le build doivent être confirmés par la pipeline CI et Android Studio.
 
-- Authentification et gestion de session.
-- Tableau de bord : ventes et indicateurs calculés.
-- Gestion des produits (création, consultation, modification, suppression).
-- Suivi du stock et alertes de seuil bas.
-- Enregistrement et historique des ventes.
-- Recherche et filtrage.
-- Cache local et consultation hors-ligne avec Room.
-- Synchronisation avec le backend et état de synchronisation.
-- États d'interface explicites : chargement, vide, erreur et contenu.
+## Ouvrir dans Android Studio
+1. Installer Android Studio avec un JDK 17.
+2. Cloner ou télécharger ce dépôt.
+3. Ouvrir le dossier racine du projet.
+4. Synchroniser Gradle et installer les composants SDK demandés.
+5. Lancer la configuration **app** sur un émulateur ou un appareil Android API 24+.
 
-## Stack technique retenue
-
-| Domaine | Technologie | Statut |
-|---|---|---|
-| Application Android | Java | Choisi |
-| Interface | XML, ViewBinding, RecyclerView | Choisi |
-| Architecture | MVVM + séparation inspirée de Clean Architecture | Choisi |
-| Réseau | Volley | Choisi |
-| JSON | Gson | À confirmer au jalon d'implémentation |
-| Base locale | Room / SQLite | À confirmer au jalon d'implémentation |
-| Backend | FastAPI / Python | Choisi |
-| Base serveur | PostgreSQL | Choisi |
-
-Aucune version de dépendance n'est figée dans ce jalon : les versions seront vérifiées avant intégration. Les endpoints documentés sont des propositions, pas des routes déjà implémentées.
-
-## Architecture
-
-Les responsabilités sont séparées en quatre zones :
-- `presentation` : Activities, Fragments, ViewModels et vues XML.
-- `domain` : règles métier, modèles, interfaces de repositories et cas d'utilisation.
-- `data` : repositories, sources distante/locale, DTO, entités Room et mappers.
-- `core` : réseau, sécurité, gestion d'erreurs et utilitaires transverses.
-
-La présentation ne doit pas accéder directement à Volley ou Room. Les repositories arbitrent entre données locales et distantes. Voir [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
-## Arborescence cible
-
-```text
-app/
-  src/main/java/com/mizan/
-    core/
-    data/
-    domain/
-    presentation/
-  src/main/res/
-backend/
-docs/
-.github/
-scripts/
+## Structure principale
+```
+app/src/main/java/com/mizan/app/
+  data/local/       Product, Sale, DAO, Room database
+  data/repository/  ProductRepository, SalesRepository
+  presentation/     MainActivity, ViewModels, RecyclerView adapter
+app/src/main/res/   layouts XML, strings, theme
+backend/            cadrage du backend futur
+docs/               architecture, API, sécurité et tests
 ```
 
-## État actuel
+## Limites connues / prochaine étape
+- Les ventes sont enregistrées localement ; aucun historique détaillé ni filtre par période n'est encore affiché.
+- La modification d'un produit et la recherche ne sont pas encore intégrées.
+- Volley est présent dans les dépendances mais aucune API distante n'est connectée.
+- Authentification, synchronisation multi-appareils et backend FastAPI restent à développer.
+- Les tests Room instrumentés et tests UI Espresso restent à compléter.
+- Le build doit être vérifié dans GitHub Actions avant de considérer le jalon comme validé.
 
-Ce dépôt commence par le cadrage et la documentation. **Il ne contient pas encore une application Android Gradle compilable ni un backend fonctionnel.** Ces éléments seront ajoutés progressivement dans les jalons suivants.
-
-## Installation et configuration
-
-Les prérequis détaillés et versions seront fixés lors du jalon Android. Le fichier [.env.example](.env.example) illustre la configuration locale du backend. Copier ce fichier vers `.env` pour un environnement local et ne jamais publier les secrets.
-
-## Qualité et critères d'acceptation
-
-- Les données déjà mises en cache restent consultables sans connexion.
-- Une erreur réseau ne doit pas effacer silencieusement une modification locale.
-- Une vente ne doit pas rendre le stock négatif, sauf règle métier explicitement décidée.
-- Les états Loading / Empty / Error / Content sont distinguables.
-- Les opérations métier sont testées indépendamment de l'interface.
-- Aucun token, mot de passe, clé privée ou keystore ne doit être commité.
-
-## Roadmap
-
-1. Cadrage, architecture et contrat API initial.
-2. Initialisation Android, configuration Gradle, réseau et sécurité.
-3. Domaine, Room, Volley et repositories.
-4. Authentification, produits, ventes et écrans.
-5. Tests, CI/CD et préparation de la soutenance.
-6. Évolutions PFE : prévisions évaluées, recommandations et assistant métier.
-
-## Équipe
-
+## Auteurs
 - **Iliass Toufga**
 - **Hafidi Khaoula**
-
-Voir [AUTHORS.md](AUTHORS.md) pour les crédits du projet.
