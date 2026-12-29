@@ -8,7 +8,7 @@ on:
 jobs:
   capture:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -30,25 +30,31 @@ jobs:
       - name: Start Android emulator and capture app screens
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
+          api-level: 30
           target: google_apis
           arch: x86_64
           profile: pixel_2
-          emulator- ა: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          disable-animations: true
           script: |
+            set -e
             mkdir -p screenshots
+            adb wait-for-device
+            adb shell settings put global window_animation_scale 0
+            adb shell settings put global transition_animation_scale 0
+            adb shell settings put global animator_duration_scale 0
             adb install -r app/build/outputs/apk/debug/app-debug.apk
             adb shell am force-stop com.mizan.app
             adb shell monkey -p com.mizan.app 1
-            sleep 5
+            sleep 8
             adb exec-out screencap -p > screenshots/01-dashboard.png
             adb shell input tap 180 700
-            sleep 2
+            sleep 3
             adb exec-out screencap -p > screenshots/02-add-product-dialog.png
             adb shell input keyevent 4
-            sleep 1
-            adb shell input tap 180 850
             sleep 2
+            adb shell input tap 180 850
+            sleep 3
             adb exec-out screencap -p > screenshots/03-sales-dialog-empty-state.png
             adb shell input keyevent 4
 
