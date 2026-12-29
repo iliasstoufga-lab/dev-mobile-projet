@@ -1,0 +1,61 @@
+name: MIZAN - Android screenshots
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build debug APK
+        run: gradle assembleDebug
+
+      - name: Start Android emulator and capture app screens
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          emulator- ა: false
+          script: |
+            mkdir -p screenshots
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            adb shell am force-stop com.mizan.app
+            adb shell monkey -p com.mizan.app 1
+            sleep 5
+            adb exec-out screencap -p > screenshots/01-dashboard.png
+            adb shell input tap 180 700
+            sleep 2
+            adb exec-out screencap -p > screenshots/02-add-product-dialog.png
+            adb shell input keyevent 4
+            sleep 1
+            adb shell input tap 180 850
+            sleep 2
+            adb exec-out screencap -p > screenshots/03-sales-dialog-empty-state.png
+            adb shell input keyevent 4
+
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: mizan-android-screenshots
+          path: screenshots/
+          if-no-files-found: error
+          retention-days: 30
