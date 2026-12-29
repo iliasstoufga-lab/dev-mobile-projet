@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">MIZAN</string>
+    <string name="dashboard_title">Vue d’ensemble</string>
+    <string name="products_title">Mes produits</string>
+    <string name="add_product">Ajouter un produit</string>
+    <string name="empty_products">Aucun produit pour le moment. Ajoutez votre premier article.</string>
+</resources>
