@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="#F5F7F5" android:padding="20dp">
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="#F5F7F5">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MIZAN" android:textStyle="bold" android:textSize="13sp" android:textColor="#245B4A" android:letterSpacing="0.15"/>
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Bonjour, commerçant 👋" android:textSize="26sp" android:textStyle="bold" android:textColor="#17231E" android:layout_marginTop="8dp"/>
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Votre activité, en un coup d’œil." android:textSize="14sp" android:textColor="#68756E" android:layout_marginTop="4dp"/>
@@ -12,11 +13,21 @@
        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp" android:gravity="center_vertical"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="VALEUR DU STOCK" android:textSize="11sp" android:textStyle="bold" android:textColor="#68756E"/><TextView android:id="@+id/stockValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0,00 DH" android:textSize="23sp" android:textStyle="bold" android:textColor="#245B4A"/></LinearLayout>
       </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="28dp" android:layout_marginBottom="12dp">
+    <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" app:cardCornerRadius="18dp" app:cardElevation="1dp" app:cardBackgroundColor="#E8F1EC">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CHIFFRE D’AFFAIRES ENREGISTRÉ" android:textSize="11sp" android:textStyle="bold" android:textColor="#547063"/>
+        <TextView android:id="@+id/revenueValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0,00 DH" android:textSize="25sp" android:textStyle="bold" android:textColor="#245B4A"/>
+        <TextView android:id="@+id/saleCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 vente" android:textSize="12sp" android:textColor="#547063"/>
+      </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <TextView android:id="@+id/lowStockAlert" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" android:layout_marginTop="12dp" android:padding="14dp" android:background="#FFF0E8" android:textColor="#9A4B25" android:textStyle="bold" android:textSize="13sp"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="24dp" android:layout_marginBottom="12dp">
       <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Mes produits" android:textSize="20sp" android:textStyle="bold" android:textColor="#17231E"/>
-      <com.google.android.material.button.MaterialButton android:id="@+id/addButton" android:layout_width="wrap_content" android:layout_height="48dp" android:text="+ Ajouter" app:cornerRadius="14dp"/>
+      <com.google.android.material.button.MaterialButton android:id="@+id/addButton" android:layout_width="wrap_content" android:layout_height="48dp" android:text="+ Produit" app:cornerRadius="14dp"/>
     </LinearLayout>
+    <com.google.android.material.button.MaterialButton android:id="@+id/recordSaleButton" android:layout_width="match_parent" android:layout_height="48dp" android:text="Enregistrer une vente" app:cornerRadius="14dp" android:layout_marginBottom="12dp"/>
     <TextView android:id="@+id/emptyState" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:padding="28dp" android:text="Aucun produit pour le moment. Ajoutez votre premier article." android:textColor="#68756E" android:visibility="gone"/>
-    <androidx.recyclerview.widget.RecyclerView android:id="@+id/productsList" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:clipToPadding="false" android:paddingBottom="12dp"/>
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Réalisé par Iliass Toufga et Hafidi Khaoula · EMSI M1" android:textSize="11sp" android:textColor="#89958E" android:gravity="center" android:paddingTop="8dp"/>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/productsList" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" android:clipToPadding="false" android:paddingBottom="12dp"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Réalisé par Iliass Toufga et Hafidi Khaoula · EMSI M1" android:textSize="11sp" android:textColor="#89958E" android:gravity="center" android:paddingTop="8dp" android:paddingBottom="8dp"/>
 </LinearLayout>
+</ScrollView>
