@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="#F5F7F5" android:padding="20dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MIZAN" android:textStyle="bold" android:textSize="13sp" android:textColor="#245B4A" android:letterSpacing="0.15"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Bonjour, commerçant 👋" android:textSize="26sp" android:textStyle="bold" android:textColor="#17231E" android:layout_marginTop="8dp"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Votre activité, en un coup d’œil." android:textSize="14sp" android:textColor="#68756E" android:layout_marginTop="4dp"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="22dp">
+      <com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="112dp" android:layout_weight="1" app:cardCornerRadius="18dp" app:cardElevation="1dp" app:cardBackgroundColor="#FFFFFF">
+       <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp" android:gravity="center_vertical"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PRODUITS" android:textSize="11sp" android:textStyle="bold" android:textColor="#68756E"/><TextView android:id="@+id/productCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textSize="30sp" android:textStyle="bold" android:textColor="#17231E"/></LinearLayout>
+      </com.google.android.material.card.MaterialCardView>
+      <Space android:layout_width="12dp" android:layout_height="1dp"/>
+      <com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="112dp" android:layout_weight="1" app:cardCornerRadius="18dp" app:cardElevation="1dp" app:cardBackgroundColor="#FFFFFF">
+       <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp" android:gravity="center_vertical"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="VALEUR DU STOCK" android:textSize="11sp" android:textStyle="bold" android:textColor="#68756E"/><TextView android:id="@+id/stockValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0,00 DH" android:textSize="23sp" android:textStyle="bold" android:textColor="#245B4A"/></LinearLayout>
+      </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="28dp" android:layout_marginBottom="12dp">
+      <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Mes produits" android:textSize="20sp" android:textStyle="bold" android:textColor="#17231E"/>
+      <com.google.android.material.button.MaterialButton android:id="@+id/addButton" android:layout_width="wrap_content" android:layout_height="48dp" android:text="+ Ajouter" app:cornerRadius="14dp"/>
+    </LinearLayout>
+    <TextView android:id="@+id/emptyState" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:padding="28dp" android:text="Aucun produit pour le moment. Ajoutez votre premier article." android:textColor="#68756E" android:visibility="gone"/>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/productsList" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:clipToPadding="false" android:paddingBottom="12dp"/>
+</LinearLayout>
