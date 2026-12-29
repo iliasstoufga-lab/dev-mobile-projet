@@ -18,4 +18,5 @@
     </LinearLayout>
     <TextView android:id="@+id/emptyState" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:padding="28dp" android:text="Aucun produit pour le moment. Ajoutez votre premier article." android:textColor="#68756E" android:visibility="gone"/>
     <androidx.recyclerview.widget.RecyclerView android:id="@+id/productsList" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:clipToPadding="false" android:paddingBottom="12dp"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Réalisé par Iliass Toufga et Hafidi Khaoula · EMSI M1" android:textSize="11sp" android:textColor="#89958E" android:gravity="center" android:paddingTop="8dp"/>
 </LinearLayout>
