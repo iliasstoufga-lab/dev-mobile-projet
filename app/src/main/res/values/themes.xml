@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.Mizan" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#245B4A</item>
+        <item name="colorPrimaryVariant">#174536</item>
+        <item name="colorSecondary">#E6A23C</item>
+        <item name="android:statusBarColor">#174536</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>
